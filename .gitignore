@@ -1,0 +1,20 @@
+# R environment files
+.RData
+.Rhistory
+.Rapp.history
+.RDataTmp
+*.RData
+*_RData
+_Rhistory
+
+# RStudio project files
+*.Rproj
+.Rproj.user/
+
+# Output files (generated when you run the script)
+*.pdf
+plots/
+
+# OS files
+.DS_Store
+Thumbs.db

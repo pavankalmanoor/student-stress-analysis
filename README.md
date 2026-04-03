@@ -1,141 +1,81 @@
-# 🧠 Student Mental Health: Impact of Psychological Factors on Stress
+# Student Stress Analysis
 
-![R](https://img.shields.io/badge/R-4.0+-276DC3?style=for-the-badge&logo=r&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Dataset](https://img.shields.io/badge/Dataset-1%2C100%2B%20Students-orange?style=for-the-badge)
+Regression-based analysis of student stress using psychological, academic, and social variables. The project evaluates how study load, anxiety, depression, and self-esteem relate to stress levels through hypothesis testing, regression diagnostics, and robust standard errors.
 
-> A regression analysis studying how study load, anxiety, depression, and self-esteem predict stress levels in students — using hypothesis testing, robust standard errors, and diagnostic checks.
+## Overview
 
----
+This repository studies how psychological factors influence student stress in a dataset of more than 1,100 students. It is framed as an academic analysis project with clear statistical interpretation rather than as a predictive application.
 
-## 📊 Key Findings
+## Key Findings
 
-| Predictor | Effect on Stress | p-value | Significant? |
-|---|---|---|---|
-| Study Load | +0.094 per unit ↑ | < 0.001 | ✅ Yes |
-| Anxiety Level | +0.036 per unit ↑ | < 0.001 | ✅ Yes |
-| Depression | +0.024 per unit ↑ | < 0.001 | ✅ Yes |
-| Self-Esteem | −0.030 per unit ↑ | < 0.001 | ✅ Yes |
+| Predictor | Effect on Stress | p-value | Significant |
+| --- | --- | --- | --- |
+| Study Load | +0.094 per unit | < 0.001 | Yes |
+| Anxiety Level | +0.036 per unit | < 0.001 | Yes |
+| Depression | +0.024 per unit | < 0.001 | Yes |
+| Self-Esteem | -0.030 per unit | < 0.001 | Yes |
 
-**Model R² = 0.7095** — psychological factors explain ~71% of the variance in student stress levels.
+The model explains approximately 71% of the variance in stress level, which indicates that the selected factors capture a large portion of the observed signal in the dataset.
 
-- 96% of students in the dataset reported depression symptoms
-- 96% reported bullying experience
-- Peak anxiety occurs in students with high study loads and low self-esteem
+## Repository Structure
 
----
-
-## 📁 Project Structure
-
-```
+```text
 student-stress-analysis/
-│
-├── Final_Project.R           # Main analysis script (run this)
-├── StressLevelDataset.csv    # Dataset (1,100 student records)
-├── requirements.R            # All R packages needed
-├── .gitignore                # Ignores R environment files
-└── README.md                 # You are here
+|-- Final_Project.R
+|-- StressLevelDataset.csv
+|-- requirements.R
+`-- README.md
 ```
 
----
+## Analysis Workflow
 
-## 🔍 What This Project Does
+1. Load and inspect the dataset.
+2. Review descriptive statistics, duplicates, and missing values.
+3. Compute correlations for selected factor groups.
+4. Fit individual regressions for core psychological predictors.
+5. Review diagnostics and heteroscedasticity tests.
+6. Estimate robust standard errors and confidence intervals.
+7. Fit a multivariate regression using the main psychological predictors.
+8. Summarize related findings on bullying, mental health history, and extracurricular participation.
 
-1. **Loads** a dataset of 1,100+ student records with 20+ psychological, physiological, and social variables
-2. **Explores** the data — correlation heatmaps, summary statistics, missing value checks
-3. **Tests** four individual hypotheses via simple linear regression (study load, anxiety, depression, self-esteem vs stress)
-4. **Checks assumptions** — residual plots, Breusch-Pagan test for heteroscedasticity
-5. **Corrects** for heteroscedasticity using robust standard errors (HC correction via `sandwich` package)
-6. **Runs** a full multivariate regression with all four psychological predictors
-7. **Visualises** anxiety distributions, bullying prevalence, depression rates, and stress factor correlations
+## Installation and Usage
 
----
+### Clone the repository
 
-## 📐 Hypotheses Tested
-
-**Main Hypothesis:** There is a linear relationship between psychological factors (study load, self-esteem, depression, anxiety) and student stress levels.
-
-All four predictors were found to be statistically significant (p < 0.001), supporting the hypothesis.
-
-**Sub-findings:**
-- Study load is the strongest positive predictor of stress
-- Self-esteem is the only negative predictor (higher self-esteem → lower stress)
-- Bullying correlates significantly with mental health history (r = computed in script)
-- Future career concerns also show meaningful correlation with stress
-
----
-
-## 🚀 Setup & Running
-
-### 1. Clone the repo
 ```bash
-git clone https://github.com/YOUR_USERNAME/student-stress-analysis.git
+git clone https://github.com/pavankalmanoor/student-stress-analysis.git
 cd student-stress-analysis
 ```
 
-### 2. Open R or RStudio
-Download RStudio free at: https://posit.co/download/rstudio-desktop/
+### Install required R packages
 
-### 3. Install required packages
-Run this once in your R console:
 ```r
 source("requirements.R")
 ```
 
-### 4. Run the analysis
-Open `Final_Project.R` in RStudio and click **"Source"**, or run:
+### Run the analysis
+
 ```r
 source("Final_Project.R")
 ```
 
-All plots will appear in the RStudio Plots panel and can be exported from there.
+## Dependencies
 
----
+- `readr`
+- `dplyr`
+- `ggplot2`
+- `corrplot`
+- `car`
+- `lmtest`
+- `sandwich`
+- `stargazer`
 
-## 📦 Dependencies
+## Dataset
 
-| Package | Purpose |
-|---|---|
-| `readr` | Fast CSV loading |
-| `dplyr` | Data manipulation |
-| `ggplot2` | Visualisations |
-| `corrplot` | Correlation heatmaps |
-| `car` | Regression diagnostics |
-| `lmtest` | Breusch-Pagan heteroscedasticity test |
-| `sandwich` | Robust standard errors (HC correction) |
-| `stargazer` | Publication-quality regression tables |
+Source: [Student Stress Factors Dataset on Kaggle](https://www.kaggle.com/datasets/rxnach/student-stress-factors-a-comprehensive-analysis)
 
----
+The dataset includes psychological, academic, physiological, and social variables such as anxiety level, depression, self-esteem, study load, bullying, social support, and stress level.
 
-## 📚 Dataset
+## Notes
 
-**Student Stress Factors Dataset**  
-1,100 student records with 20 variables covering:
-- Psychological: anxiety level, depression, self-esteem, mental health history
-- Academic: study load, future career concerns, academic performance
-- Social: bullying, social support, extracurricular activities
-- Physiological: sleep quality, headache, blood pressure, breathing problems
-
-Source: [Kaggle — Student Stress Factors](https://www.kaggle.com/datasets/rxnach/student-stress-factors-a-comprehensive-analysis)
-
----
-
-## 🔮 Potential Improvements
-
-- [ ] Add logistic regression to classify high vs low stress
-- [ ] Try ridge/lasso regression to handle multicollinearity
-- [ ] Build an RShiny dashboard for interactive exploration
-- [ ] Expand dataset across different universities/countries
-
----
-
-## 📄 License
-
-MIT License — free to use, modify, and distribute.
-
----
-
-## 🙏 Acknowledgements
-
-- Course: MSIS 642 — Multivariate and Regression Analysis
-- Dataset contributors on Kaggle
+This project should be interpreted as an educational and analytical exercise. Findings are useful for understanding the dataset and demonstrating regression workflow, but they do not substitute for clinical or institutional mental health assessment.
